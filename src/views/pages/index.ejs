@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/indexStyles.css">
+    <title>Mangoperki</title>
+</head>
+<body>
+    <%- include('../partials/nav'); %>
+    <hr id="firstLine">
+    <header>
+        <div class="headerLeft">
+            <h1>Mangoperki</h1>
+            <h4>Najlepsza strona z mangami w Polsce</h4>
+        </div>
+
+        <div class="headerRight">
+            <div class="imageBox">
+                <span class="caption">Nowości</span>
+                <img src="/img/newManga.png" alt="nowe mangi" id="newManga"/>
+            </div>
+            <div class="imageBox">
+                <span class="caption">Bestseller</span>
+                <img src="/img/onePiece.png" alt="bestseller" id="bestseller"/>
+            </div>
+        </div>
+    </header>
+    <hr id="secondLine">
+    <main>
+        <%
+            if (typeof manga === "undefined") {
+                manga = [];
+            }
+        %>
+
+        <% if (manga.length === 0) { %>
+        <p style="text-align:center;">Brak wyników</p>
+        <% } %>
+
+        <div class="mangaRows">
+            <% manga.forEach(item => { %>
+                <div class="completeGroup">
+                    <img src="<%= item.cover %>" alt="<%= item.title %>" class="cover"/>
+
+                    <div class="actions">
+                        <div class="action">
+                            <form action="/favorites/add" method="POST">
+                                <input type="hidden" name="id" value="<%= item._id %>">
+                                <button type="submit"><img src="/img/heart.png" alt="dodaj do ulubionych" class="icon"/></button>
+                            </form>
+                            <p>Ulubione</p>
+                        </div>
+
+                        <div class="action">
+                            <form action="/read/add" method="POST">
+                                <input type="hidden" name="id" value="<%= item._id %>">
+                                <button type="submit"><img src="/img/book-bookmark.png" alt="dodaj do przeczytanych" class="icon"/></button>
+                            </form>
+                            <p>Przeczytane</p>
+                        </div>
+                    </div>
+                </div>
+            <% }) %>
+        </div>
+
+        <!-- komentarze -->
+
+        <section class="comments">
+
+            <h2>Komentarze</h2>
+
+            <form action="/comments/add" method="POST">
+                <textarea name="text" placeholder="Napisz komentarz..." required></textarea>
+                <button type="submit">Publikuj</button>
+            </form>
+
+            <% comments.forEach(comment => { %>
+            <div class="comment">
+                <p id="text-<%= comment._id %>"><%= comment.text %></p>
+                <form action="/comments/edit" method="POST" id="form-<%= comment._id %>" style="display:none;">
+                    <input type="hidden" name="id" value="<%= comment._id %>">
+                    <textarea name="text" maxlength="300"><%= comment.text %></textarea>
+                    <button type="submit">Zapisz</button>
+                </form>
+
+                <div class="commentActions">
+                    <button type="button" onclick="toggleEdit('<%= comment._id %>')" class="misbehavingBtn">Edytuj</button>
+
+                    <form action="/comments/delete" method="POST">
+                        <input type="hidden" name="id" value="<%= comment._id %>">
+                        <button type="submit">Usuń</button>
+                    </form>
+                </div>
+            </div>
+            <% }) %>
+
+        </section>
+
+    </main>
+
+    <%- include('../partials/footer'); %>
+
+    <script>
+        function toggleEdit(id) {
+            const text = document.getElementById("text-" + id);
+            const form = document.getElementById("form-" + id);
+
+            if (!text || !form) {
+                console.error("Brak elementów dla ID:", id);
+                return;
+            }
+
+            if (form.style.display === "none") {
+                form.style.display = "block";
+                text.style.display = "none";
+            } else {
+                form.style.display = "none";
+                text.style.display = "block";
+            }
+        }
+    </script>
+
+</body>
+</html>

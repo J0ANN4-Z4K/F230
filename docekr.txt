@@ -1,0 +1,32 @@
+INSTRUKCJA URUCHOMIENIA BAZY DANYCH MONGODB (DOCKER)
+
+1. Wymagania:
+- Zainstalowany Docker
+- Dostęp do terminala (CMD / PowerShell / Terminal)
+
+2. Uruchomienie bazy danych MongoDB w kontenerze Docker:
+
+docker run -d \
+--name mangaShop \
+-p 27017:27017 \
+mongo
+
+3. Opis działania:
+- Komenda uruchamia bazę danych MongoDB w kontenerze Docker
+- Port 27017 kontenera jest mapowany na port 27017 komputera lokalnego
+- Dzięki temu aplikacja Node.js może połączyć się z bazą pod adresem:
+  mongodb://localhost:27017
+
+4. Dane logowania:
+- MongoDB nie wymaga loginu ani hasła
+- Połączenie odbywa się bez autoryzacji
+
+5. Sprawdzenie działania:
+- Aby sprawdzić, czy kontener działa, należy wykonać:
+  docker ps
+
+6. Zatrzymanie bazy danych:
+- docker stop mangaShop
+
+7. Usunięcie kontenera:
+- docker rm mangaShop

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/indexStyles.css">
+    <title>Mangoperki</title>
+</head>
+<body>
+    <%- include('../partials/nav'); %>
+    <hr id="firstLine">
+    <header>
+        <div class="headerLeft">
+            <h1>Mangoperki</h1>
+            <h4>Najlepsza strona z mangami w Polsce</h4>
+        </div>
+
+        <div class="headerRight">
+            <div class="imageBox">
+                <span class="caption">Nowości</span>
+                <img src="/img/newManga.png" alt="nowe mangi" id="newManga"/>
+            </div>
+            <div class="imageBox">
+                <span class="caption">Bestseller</span>
+                <img src="/img/onePiece.png" alt="bestseller" id="bestseller"/>
+            </div>
+        </div>
+    </header>
+    <hr id="secondLine">
+    <main>
+        <%
+            if (typeof manga === "undefined") {
+                manga = [];
+            }
+        %>
+
+        <% if (manga.length === 0) { %>
+        <p style="text-align:center;">Brak wyników</p>
+        <% } %>
+
+        <div class="mangaRows">
+            <% manga.forEach(item => { %>
+                <div class="completeGroup">
+                    <img src="<%= item.cover %>" class="cover">
+                    <p><%= item.title %></p>
+                </div>
+            <% }) %>
+        </div>
+    </main>
+
+    <%- include('../partials/footer'); %>
+</body>
+</html>

@@ -1,0 +1,230 @@
+html {
+    scroll-behavior: smooth;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, body a {
+  font-family: 'Trebuchet MS';
+    text-decoration: none;
+    width: 100%;
+    color: #512e2b;
+}
+
+nav, header{
+    background-color: #ee9695;
+    position: relative;
+    z-index: 1;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    height: 80px;
+}
+
+nav img {
+    width: 100px;
+    height: auto;
+}
+
+nav a, form {
+    display: flex;
+    justify-content: center;
+    background-color: #ffead7;
+    padding: 8px 16px;
+    border-radius: 50px;
+    white-space: nowrap;
+    margin: 0px 35px 0px 35px;
+}
+
+nav button {
+  background-color: #ee9695;
+  border-radius: 20px;
+  width: 75px;
+  color: #512e2b;
+}
+
+nav input {
+  border-radius: 20px;
+  color: #512e2b;
+}
+
+#firstLine {
+  border: none;
+  height: 2px;
+  background-color: #ffead7;
+}
+
+#secondLine {
+  border: none;
+  height: 3px;
+  background-color: #512e2b;
+  position: relative;
+  z-index: 2;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  position: relative;
+  background-color: #ee9695;
+  height: 350px;
+}
+
+.headerLeft {
+  font-size: 30px;
+  margin-left: 80px;
+}
+
+.headerRight {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  position: relative;
+  top: 100px;
+}
+
+.imageBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.caption {
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 30px;
+  text-align: center;
+}
+#newManga {
+  width: 500px;
+  height: 320px;
+}
+
+#bestseller {
+  width: 250px;
+  height: auto;
+}
+
+main {
+  background-color: #fae8da;
+  position: relative;
+  z-index: 2;
+}
+
+.mangaRows {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  justify-items: center;
+}
+
+.completeGroup {
+  margin: 50px 0px 50px 0px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cover {
+  width: 170px;
+  height: 250px;
+}
+
+.actions {
+  display: flex;
+  gap: 40px;
+  margin-top: 10px;
+}
+
+.action {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.icon {
+  width: 35px;
+  height: 35px;
+}
+
+main button {
+  background-color: #fae8da;
+  border: none;
+}
+
+#deleteBtn {
+  color: #512e2b;
+  background-color: #ee9695;
+  font-size: 15px;
+  border: 1px solid #512e2b;
+  padding: 8px 16px;
+  border-radius: 20px;
+}
+
+footer {
+    height: 70px; 
+    background-color: #ee9695;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+footer a {
+  background-color: #fae8da;
+  padding: 8px 16px;
+  border-radius: 20px;
+}
+
+textarea {
+  width: 500px;
+  resize: vertical;
+}
+
+.comments {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.comment {
+  width: 100%;
+  max-width: 600px;
+  margin-bottom: 16px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.comment p {
+  text-align: center;
+}
+
+.commentActions {
+  display: flex;
+  justify-content: center;
+  margin-left: 40px;
+}
+
+section button {
+  background-color: #ee9695;
+  padding: 8px 16px;
+  border-radius: 20px;
+}
+
+.misbehavingBtn {
+  height: 35px;
+  padding: 4px 16px;
+  border-radius: 20px;
+  margin-top: 5px;
+}
